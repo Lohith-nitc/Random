@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="An absurdly premature Raksha Bandhan website for my internet sister." />
+  <title>Raksha Bandhan — Official Internet Sibling Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main id="app" aria-live="polite">
+    <!-- SCENE 1: DRAMATIC OPENING -->
+    <section class="scene scene-active" id="scene-1" data-scene="1" aria-label="Opening">
+      <div class="scene-card scene-card--minimal">
+        <div class="reveal-lines" id="opening-lines"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-1" aria-label="Continue">
+          Unfortunately, continue →
+        </button>
+      </div>
+      <div class="scene-decor" aria-hidden="true">
+        <span class="float-icon fi-1">✿</span>
+        <span class="float-icon fi-2">🪔</span>
+        <span class="float-icon fi-3">✦</span>
+      </div>
+    </section>
+
+    <!-- SCENE 2: THE BIG QUESTION -->
+    <section class="scene" id="scene-2" data-scene="2" aria-label="The big question" hidden>
+      <div class="scene-card glass">
+        <div class="reveal-lines" id="question-lines"></div>
+        <div class="choice-row hidden" id="question-choices">
+          <button type="button" class="btn btn-choice" data-choice="yes">YES 😌</button>
+          <button type="button" class="btn btn-choice btn-choice--alt" data-choice="no">ABSOLUTELY NOT 💀</button>
+        </div>
+        <div class="reaction-box hidden" id="question-reaction" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-2">
+          Continue anyway →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: SIBLING APPLICATION -->
+    <section class="scene" id="scene-3" data-scene="3" aria-label="Sibling application" hidden>
+      <div class="scene-card glass app-card">
+        <h2 class="scene-title">OFFICIAL INTERNET SIBLING APPLICATION</h2>
+        <div id="app-flow">
+          <button type="button" class="btn btn-primary" id="btn-start-app">START APPLICATION</button>
+        </div>
+        <div class="app-step hidden" id="app-step" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-3">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 4: RAKHI CEREMONY -->
+    <section class="scene" id="scene-4" data-scene="4" aria-label="Rakhi ceremony" hidden>
+      <div class="scene-card">
+        <div class="reveal-lines" id="ceremony-lines"></div>
+        <div class="rakhi-stage hidden" id="rakhi-stage">
+          <div class="wrist-zone" id="wrist-zone" aria-label="Wrist drop zone">
+            <div class="wrist" id="wrist"></div>
+            <span class="wrist-label">wrist</span>
+          </div>
+          <div class="rakhi-draggable" id="rakhi-draggable" role="button" tabindex="0" aria-label="Drag the Rakhi onto the wrist">
+            <svg class="rakhi-svg" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="rakhiGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5d78e" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#8b1a1a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="100" r="8" fill="none" stroke="#c9a227" stroke-width="3"/>
+              <circle cx="140" cy="100" r="8" fill="none" stroke="#c9a227" stroke-width="3"/>
+              <ellipse cx="100" cy="100" rx="42" ry="42" fill="url(#rakhiGlow)"/>
+              <circle cx="100" cy="100" r="28" fill="#6b0f1a" stroke="#d4af37" stroke-width="3"/>
+              <g fill="#d4af37">
+                <circle cx="100" cy="72" r="4"/><circle cx="118" cy="82" r="4"/>
+                <circle cx="128" cy="100" r="4"/><circle cx="118" cy="118" r="4"/>
+                <circle cx="100" cy="128" r="4"/><circle cx="82" cy="118" r="4"/>
+                <circle cx="72" cy="100" r="4"/><circle cx="82" cy="82" r="4"/>
+              </g>
+              <path d="M58 100 Q100 60 142 100" fill="none" stroke="#b8860b" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <p class="rakhi-hint" id="rakhi-hint">Drag the Rakhi onto the wrist 👆</p>
+        </div>
+        <div class="rakhi-success hidden" id="rakhi-success" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-4">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: VERY SERIOUS MESSAGE -->
+    <section class="scene" id="scene-5" data-scene="5" aria-label="A message for you" hidden>
+      <div class="scene-card">
+        <p class="scene-subtitle" id="message-teaser">I definitely did NOT spend too much time making this.</p>
+        <div class="envelope-wrap">
+          <button type="button" class="envelope" id="envelope-btn" aria-expanded="false" aria-controls="letter-card">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body"></div>
+            <span class="envelope-label">Open it 💌</span>
+          </button>
+          <article class="letter-card hidden" id="letter-card" aria-hidden="true">
+            <div class="letter-paper">
+              <p class="letter-greeting" id="letter-content"></p>
+            </div>
+          </article>
+        </div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-5">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 6: TERMS & CONDITIONS -->
+    <section class="scene" id="scene-6" data-scene="6" aria-label="Terms and conditions" hidden>
+      <div class="scene-card glass">
+        <h2 class="scene-title">VERY IMPORTANT TERMS &amp; CONDITIONS</h2>
+        <div class="terms-list" id="terms-list"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-accept-terms">
+          I ACCEPT
+        </button>
+        <div class="terms-result hidden" id="terms-result" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-6">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 7: MYSTERY GIFT -->
+    <section class="scene" id="scene-7" data-scene="7" aria-label="Mystery gift" hidden>
+      <div class="scene-card glass">
+        <h2 class="scene-title">YOUR RAKHI GIFT</h2>
+        <p class="scene-subtitle">Choose your mystery box.</p>
+        <div class="gift-boxes" id="gift-boxes" role="list"></div>
+        <div class="gift-reveal hidden" id="gift-reveal" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-7">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 8: DO NOT PRESS -->
+    <section class="scene" id="scene-8" data-scene="8" aria-label="Do not press" hidden>
+      <div class="scene-card">
+        <button type="button" class="btn btn-danger" id="btn-dont-press">DO NOT PRESS</button>
+        <div class="dont-press-result hidden" id="dont-press-result" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-scene-8">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 9: FINAL -->
+    <section class="scene" id="scene-9" data-scene="9" aria-label="Mission complete" hidden>
+      <div class="scene-card scene-card--finale">
+        <div class="reveal-lines" id="finale-lines"></div>
+        <div class="finale-hero hidden" id="finale-hero">
+          <h1 class="finale-title">HAPPY RAKSHA BANDHAN 🫶</h1>
+          <p class="finale-sign" id="finale-sign"></p>
+          <p class="finale-tag">Your internet brother</p>
+          <p class="finale-footnote">Built with questionable decisions and too much effort.</p>
+        </div>
+        <button type="button" class="btn btn-primary scene-btn hidden" id="btn-replay">
+          Replay this questionable decision
+        </button>
+      </div>
+      <div class="finale-decor" aria-hidden="true">
+        <span class="diya d1">🪔</span>
+        <span class="diya d2">🪔</span>
+        <span class="flower f1">🌺</span>
+        <span class="flower f2">🌸</span>
+        <span class="spark s1">✦</span>
+        <span class="spark s2">✦</span>
+        <span class="spark s3">✦</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div id="screen-glow" aria-hidden="true"></div>
+
+  <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Enable sound effects">
+    🔇
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
